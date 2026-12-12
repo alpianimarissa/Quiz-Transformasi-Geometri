@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Interaktif 40 Soal — Transformasi Geometri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --navy-1:#12163A;
+  --navy-2:#1E2456;
+  --grid-line: rgba(255,255,255,0.055);
+  --paper:#FAF6EC;
+  --paper-dark:#EFE7D2;
+  --ink:#211C15;
+  --ink-soft:#5B5546;
+  --cream:#F5F1E6;
+  --translasi:#E39A2D;
+  --translasi-bg:#FBE9CC;
+  --refleksi:#7A6AE0;
+  --refleksi-bg:#E6E1FB;
+  --rotasi:#E0574B;
+  --rotasi-bg:#FBDEDA;
+  --dilatasi:#2CA592;
+  --dilatasi-bg:#D6F0EA;
+  --radius:22px;
+  --shadow: 0 20px 50px -20px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box;}
+
+html, body {
+  min-height: 100vh;
+  height: auto;
+}
+body{
+  margin:0;
+  font-family:'Plus Jakarta Sans', sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(122,106,224,0.20), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(227,154,45,0.15), transparent 45%),
+    linear-gradient(160deg, var(--navy-1), var(--navy-2));
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:20px 14px;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:34px 34px;
+  pointer-events:none;
+  z-index:0;
+}
+
+#app{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1020px;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg, #191E48, #12163A);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,0.08);
+  margin-bottom:40px;
+}
+
+/* Topbar */
+#topbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:20px 24px 14px;
+  color:var(--cream);
+}
+#mascot-mini{width:42px;height:42px;flex-shrink:0;}
+#topbar-text{flex:1; min-width:180px;}
+#topbar-title{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:700;
+  font-size:17px;
+  letter-spacing:0.01em;
+}
+#topbar-sub{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11.5px;
+  color:rgba(245,241,230,0.65);
+  margin-top:2px;
+}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pill-stat{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.14);
+  padding:7px 12px;
+  border-radius:12px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  font-weight:600;
+  color:var(--cream);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.top-btn{
+  background:rgba(245,241,230,0.12);
+  border:1px solid rgba(245,241,230,0.2);
+  color:var(--cream);
+  border-radius:12px;
+  padding:8px 13px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .15s;
+}
+.top-btn:hover{background:rgba(245,241,230,0.2);}
+.top-btn.danger:hover{background:rgba(224,87,75,0.35); border-color:var(--rotasi);}
+
+#progress-track{
+  height:5px;
+  background:rgba(255,255,255,0.08);
+  margin:0 24px;
+  border-radius:3px;
+  overflow:hidden;
+}
+#progress-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--dilatasi), var(--translasi));
+  border-radius:3px;
+  transition:width .4s ease;
+}
+
+/* Category Tabs */
+#cat-bar{
+  display:flex;
+  gap:8px;
+  padding:14px 24px 0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+#cat-bar::-webkit-scrollbar{display:none;}
+.cat-tab{
+  font-family:'Plus Jakarta Sans', sans-serif;
+  font-size:12.5px;
+  font-weight:700;
+  padding:8px 14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.05);
+  color:rgba(245,241,230,0.75);
+  cursor:pointer;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  transition:all .15s;
+}
+.cat-tab:hover{background:rgba(255,255,255,0.12); color:#fff;}
+.cat-tab.active{
+  background:var(--paper);
+  color:var(--ink);
+  border-color:var(--paper);
+}
+.cat-dot{width:8px; height:8px; border-radius:50%;}
+
+/* Stage */
+#stage-wrap{
+  margin:16px 24px 20px;
+  --grid-line-paper: rgba(30,41,59,0.055);
+  background:
+    linear-gradient(var(--grid-line-paper) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-paper) 1px, transparent 1px),
+    var(--paper);
+  background-size:26px 26px;
+  background-color:var(--paper);
+  border-radius:var(--radius);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 10px 30px -12px rgba(0,0,0,0.5);
+}
+#stage{
+  padding:28px 28px 34px;
+  animation:pageIn .28s ease;
+}
+@keyframes pageIn{
+  from{opacity:0; transform:translateY(8px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Typography & Layout inside Stage */
+.header-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:12px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:100px;
+}
+.status-badge{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:100px;
+}
+.status-unanswered{background:var(--paper-dark); color:var(--ink-soft);}
+.status-correct{background:var(--dilatasi-bg); color:#155F52;}
+.status-wrong{background:var(--rotasi-bg); color:#8C2C22;}
+
+h1.q-title{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(19px, 3vw, 24px);
+  font-weight:700;
+  margin:0 0 10px;
+  line-height:1.35;
+  color:var(--ink);
+}
+.q-desc{
+  font-size:15.5px;
+  line-height:1.65;
+  color:var(--ink);
+  margin:0 0 18px;
+}
+
+.quiz-workspace{
+  display:grid;
+  grid-template-columns: 310px 1fr;
+  gap:24px;
+  align-items:start;
+}
+@media (max-width:780px){
+  .quiz-workspace{grid-template-columns:1fr;}
+  #stage{padding:20px 18px 26px;}
+  #stage-wrap{margin:14px 14px 16px;}
+  #topbar, #cat-bar, #navbar{padding-left:16px; padding-right:16px;}
+}
+
+/* Interactive Plane Box */
+.plane-card{
+  background:#fff;
+  border:1px solid rgba(30,41,59,0.1);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 8px 22px -14px rgba(30,20,5,0.22);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.plane-svg{
+  width:100%;
+  max-width:280px;
+  height:auto;
+  aspect-ratio:1/1;
+  display:block;
+}
+.legend-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:10px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+}
+.legend-item{display:flex; align-items:center; gap:5px;}
+.legend-box{width:11px; height:11px; border-radius:3px;}
+
+/* Essay Input Area */
+.essay-card{
+  background:#fff;
+  border:1px solid rgba(30,41,59,0.1);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 22px -14px rgba(30,20,5,0.22);
+}
+.essay-hint{
+  font-size:13px;
+  color:var(--ink-soft);
+  margin:0 0 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.coord-inputs{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.coord-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  background:var(--paper);
+  padding:10px 14px;
+  border-radius:12px;
+  border:1.5px solid rgba(30,41,59,0.08);
+  transition:border-color .15s, background .15s;
+}
+.coord-row.row-ok{border-color:var(--dilatasi); background:var(--dilatasi-bg);}
+.coord-row.row-err{border-color:var(--rotasi); background:var(--rotasi-bg);}
+
+.pt-origin{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  min-width:95px;
+}
+.pt-arrow{color:var(--ink-soft); font-weight:700;}
+.pt-target{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.coord-input{
+  width:68px;
+  padding:8px 6px;
+  text-align:center;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  background:#fff;
+  border:2px solid rgba(30,41,59,0.18);
+  border-radius:9px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.coord-input:focus{
+  outline:none;
+  border-color:var(--refleksi);
+  box-shadow:0 0 0 3px rgba(122,106,224,0.18);
+}
+.coord-input:disabled{
+  background:rgba(255,255,255,0.65);
+  color:var(--ink);
+  cursor:not-allowed;
+}
+
+/* Action Buttons */
+.action-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.btn-check{
+  background:var(--navy-1);
+  color:var(--cream);
+  border:none;
+  border-radius:12px;
+  padding:12px 20px;
+  font-family:'Plus Jakarta Sans', sans-serif;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .12s, filter .15s;
+}
+.btn-check:hover{filter:brightness(1.15);}
+.btn-check:active{transform:scale(0.97);}
+
+.btn-surrender{
+  background:transparent;
+  color:#8C2C22;
+  border:1.5px solid rgba(224,87,75,0.45);
+  border-radius:12px;
+  padding:11px 16px;
+  font-family:'Plus Jakarta Sans', sans-serif;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .15s;
+}
+.btn-surrender:hover{background:var(--rotasi-bg);}
+
+.btn-reset-q{
+  background:var(--paper);
+  color:var(--ink-soft);
+  border:1.5px solid rgba(30,41,59,0.2);
+  border-radius:12px;
+  padding:11px 15px;
+  font-family:'Plus Jakarta Sans', sans-serif;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.btn-reset-q:hover{
+  background:var(--paper-dark);
+  color:var(--ink);
+  border-color:rgba(30,41,59,0.35);
+}
+
+.confirm-surrender-box{
+  margin-top:14px;
+  padding:14px 16px;
+  background:var(--rotasi-bg);
+  border:1.5px solid var(--rotasi);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:13.5px;
+  color:#6E1D15;
+  font-weight:600;
+}
+.confirm-btns{display:flex; gap:8px;}
+.btn-yes-surrender{
+  background:var(--rotasi); color:#fff; border:none; border-radius:8px;
+  padding:7px 13px; font-weight:700; font-size:12.5px; cursor:pointer;
+}
+.btn-no-surrender{
+  background:#fff; color:var(--ink); border:1px solid rgba(0,0,0,0.15); border-radius:8px;
+  padding:7px 13px; font-weight:700; font-size:12.5px; cursor:pointer;
+}
+
+/* Feedback Boxes */
+.feedback-banner{
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.6;
+  animation:pageIn .25s ease;
+}
+.fb-try{
+  background:var(--translasi-bg);
+  border-left:4px solid var(--translasi);
+  color:#664007;
+}
+.fb-correct{
+  background:var(--dilatasi-bg);
+  border-left:4px solid var(--dilatasi);
+  color:#124E43;
+}
+.fb-surrender{
+  background:var(--rotasi-bg);
+  border-left:4px solid var(--rotasi);
+  color:#6E1D15;
+}
+.explain-detail{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed rgba(0,0,0,0.15);
+  font-size:13.5px;
+}
+
+/* Navbar */
+#navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 24px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.nav-btn{
+  font-family:'Plus Jakarta Sans', sans-serif;
+  font-weight:700;
+  font-size:13.5px;
+  border:none;
+  border-radius:14px;
+  padding:12px 20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .15s ease, opacity .15s ease;
+}
+.nav-btn:active{transform:scale(0.96);}
+.nav-btn:disabled{opacity:0.3; cursor:not-allowed;}
+#prev-btn{background:rgba(245,241,230,0.1); color:var(--cream); border:1px solid rgba(245,241,230,0.18);}
+#prev-btn:not(:disabled):hover{background:rgba(245,241,230,0.18);}
+#next-btn{background:linear-gradient(135deg, var(--translasi), #F0BD6C); color:#2B1C05;}
+#next-btn:not(:disabled):hover{filter:brightness(1.06);}
+#page-count{
+  font-family:'IBM Plex Mono', monospace;
+  color:rgba(245,241,230,0.75);
+  font-size:12.5px;
+  font-weight:600;
+}
+
+/* Navigation Grid Drawer */
+#nav-overlay{
+  position:fixed; inset:0; background:rgba(10,12,30,0.6);
+  display:none; z-index:100; backdrop-filter:blur(3px);
+}
+#nav-overlay.open{display:block;}
+#nav-panel{
+  position:absolute; top:0; right:0; bottom:0; width:min(380px, 90%);
+  background:var(--navy-2); padding:22px 20px; overflow-y:auto;
+  box-shadow:-10px 0 30px rgba(0,0,0,0.45);
+  transform:translateX(100%); transition:transform .25s ease;
+  color:var(--cream);
+}
+#nav-overlay.open #nav-panel{transform:translateX(0);}
+.drawer-header{
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;
+}
+.drawer-header h3{margin:0; font-family:'Space Grotesk', sans-serif; font-size:17px;}
+.drawer-close{
+  background:rgba(255,255,255,0.1); border:none; color:var(--cream); border-radius:10px;
+  padding:8px 12px; cursor:pointer; font-weight:700;
+}
+.nav-cat-group{margin-bottom:18px;}
+.nav-cat-title{
+  font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;
+  display:flex; align-items:center; justify-content:space-between;
+  color:rgba(245,241,230,0.8);
+}
+.num-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:8px;
+}
+.num-box{
+  aspect-ratio:1/1;
+  border-radius:11px;
+  border:1.5px solid rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.06);
+  color:var(--cream);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .12s, background .15s;
+}
+.num-box:hover{transform:scale(1.06); background:rgba(255,255,255,0.15);}
+.num-box.current{outline:2.5px solid #F0BD6C; outline-offset:2px;}
+.num-box.done-ok{background:var(--dilatasi); border-color:var(--dilatasi); color:#fff;}
+.num-box.done-no{background:var(--rotasi); border-color:var(--rotasi); color:#fff;}
+
+/* Modal Reset / Rekap */
+#modal-overlay{
+  position:fixed; inset:0; background:rgba(10,12,30,0.65);
+  display:none; align-items:center; justify-content:center; padding:16px; z-index:120;
+  backdrop-filter:blur(3px);
+}
+#modal-overlay.open{display:flex;}
+.modal-card{
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:22px;
+  max-width:460px;
+  width:100%;
+  padding:24px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  animation:pageIn .2s ease;
+}
+.modal-card h3{font-family:'Space Grotesk', sans-serif; margin:0 0 10px; font-size:20px;}
+.recap-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0;
+}
+.recap-item{
+  background:#fff; padding:12px; border-radius:12px; border:1px solid rgba(0,0,0,0.08);
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="topbar">
+    <div id="mascot-mini"></div>
+    <div id="topbar-text">
+      <div id="topbar-title">Kuis Transformasi Geometri (40 Soal)</div>
+      <div id="topbar-sub">Tersimpan otomatis di perangkatmu</div>
+    </div>
+    <div class="top-actions">
+      <div class="pill-stat" id="score-pill">✅ 0/40 · ❌ 0</div>
+      <button class="top-btn" onclick="openRecap()">📊 Rekap</button>
+      <button class="top-btn" onclick="toggleDrawer(true)">☰ Peta Soal</button>
+    </div>
+  </div>
+  <div id="progress-track"><div id="progress-fill" style="width:0%"></div></div>
+
+  <div id="cat-bar"></div>
+
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <div id="navbar">
+    <button class="nav-btn" id="prev-btn" onclick="prevQ()">← Sebelumnya</button>
+    <div id="page-count">Soal 1 / 40</div>
+    <button class="nav-btn" id="next-btn" onclick="nextQ()">Berikutnya →</button>
+  </div>
+</div>
+
+<!-- Navigation Drawer -->
+<div id="nav-overlay" onclick="if(event.target===this)toggleDrawer(false)">
+  <div id="nav-panel">
+    <div class="drawer-header">
+      <h3>Peta Navigasi (40 Soal)</h3>
+      <button class="drawer-close" onclick="toggleDrawer(false)">✕ Tutup</button>
+    </div>
+    <p style="font-size:12.5px; color:rgba(245,241,230,0.7); margin-top:0;">
+      🟢 Benar &nbsp;&nbsp; 🔴 Menyerah (Salah) &nbsp;&nbsp; ⬜ Belum selesai
+    </p>
+    <div id="drawer-content"></div>
+    <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12);">
+      <button class="top-btn danger" style="width:100%;" onclick="askResetAll()">↺ Reset Semua Jawaban</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Recap / Reset -->
+<div id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card" id="modal-body"></div>
+</div>
+
+<script>
+const STORAGE_KEY = 'quiz_transformasi_geometri_v1';
+
+const CAT_META = {
+  translasi: { name: 'Translasi', color: '#E39A2D', bg: '#FBE9CC', ink: '#7A4F0E' },
+  refleksi:  { name: 'Refleksi',  color: '#7A6AE0', bg: '#E6E1FB', ink: '#443A96' },
+  rotasi:    { name: 'Rotasi',    color: '#E0574B', bg: '#FBDEDA', ink: '#8C2C22' },
+  dilatasi:  { name: 'Dilatasi',  color: '#2CA592', bg: '#D6F0EA', ink: '#155F52' }
+};
+
+/* ============ 40 BANK SOAL MULTI-TITIK ============ */
+const QUESTIONS = [
+  // ================= 1 - 10: TRANSLASI =================
+  {
+    id: 1, cat: 'translasi',
+    title: 'Translasi Segitiga ABC ke Kanan Atas',
+    desc: 'Segitiga \\(ABC\\) dengan titik sudut \\(A(-4, -2)\\), \\(B(-1, -2)\\), dan \\(C(-3, 1)\\) ditranslasikan oleh \\(T(5, 3)\\). Tentukan koordinat bayangan segitiga \\(A\'B\'C\'\\)!',
+    labels: ['A', 'B', 'C'],
+    points: [[-4,-2], [-1,-2], [-3,1]],
+    answer: [[1,1], [4,1], [2,4]],
+    explain: 'Aturan translasi \\(T(5,3)\\): \\((x,y) \\to (x+5, y+3)\\).<br>• \\(A\'(-4+5, -2+3) = A\'(1, 1)\\)<br>• \\(B\'(-1+5, -2+3) = B\'(4, 1)\\)<br>• \\(C\'(-3+5, 1+3) = C\'(2, 4)\\)'
+  },
+  {
+    id: 2, cat: 'translasi',
+    title: 'Translasi Segitiga ke Kiri Bawah',
+    desc: 'Segitiga \\(PQR\\) dengan titik \\(P(1, 4)\\), \\(Q(5, 4)\\), dan \\(R(3, 1)\\) digeser oleh translasi \\(T(-6, -5)\\). Tentukan koordinat bayangan \\(P\'Q\'R\'\\)!',
+    labels: ['P', 'Q', 'R'],
+    points: [[1,4], [5,4], [3,1]],
+    answer: [[-5,-1], [-1,-1], [-3,-4]],
+    explain: 'Aturan translasi \\(T(-6,-5)\\): \\((x,y) \\to (x-6, y-5)\\).<br>• \\(P\'(1-6, 4-5) = P\'(-5, -1)\\)<br>• \\(Q\'(5-6, 4-5) = Q\'(-1, -1)\\)<br>• \\(R\'(3-6, 1-5) = R\'(-3, -4)\\)'
+  },
+  {
+    id: 3, cat: 'translasi',
+    title: 'Translasi Persegi Panjang KLMN',
+    desc: 'Persegi panjang \\(KLMN\\) memiliki titik sudut \\(K(-5, 1)\\), \\(L(-2, 1)\\), \\(M(-2, 4)\\), dan \\(N(-5, 4)\\). Jika ditranslasikan oleh \\(T(7, -4)\\), tentukan koordinat bayangannya!',
+    labels: ['K', 'L', 'M', 'N'],
+    points: [[-5,1], [-2,1], [-2,4], [-5,4]],
+    answer: [[2,-3], [5,-3], [5,0], [2,0]],
+    explain: 'Tambahkan \\(x\\) dengan \\(7\\) dan \\(y\\) dengan \\(-4\\):<br>• \\(K\'(2, -3)\\), \\(L\'(5, -3)\\), \\(M\'(5, 0)\\), \\(N\'(2, 0)\\).'
+  },
+  {
+    id: 4, cat: 'translasi',
+    title: 'Translasi Mendatar Saja',
+    desc: 'Segitiga \\(DEF\\) dengan titik \\(D(-4, -3)\\), \\(E(-1, -4)\\), dan \\(F(-2, 0)\\) digeser sejajar sumbu-x oleh \\(T(6, 0)\\). Tentukan koordinat \\(D\'E\'F\'\\)!',
+    labels: ['D', 'E', 'F'],
+    points: [[-4,-3], [-1,-4], [-2,0]],
+    answer: [[2,-3], [5,-4], [4,0]],
+    explain: 'Karena komponen tegaknya \\(0\\), nilai \\(y\\) tetap dan \\(x\\) ditambah \\(6\\):<br>• \\(D\'(2, -3)\\), \\(E\'(5, -4)\\), \\(F\'(4, 0)\\).'
+  },
+  {
+    id: 5, cat: 'translasi',
+    title: 'Translasi Tegak Lurus ke Atas',
+    desc: 'Jajar genjang \\(ABCD\\) dengan titik \\(A(-3, -5)\\), \\(B(1, -5)\\), \\(C(2, -2)\\), dan \\(D(-2, -2)\\) ditranslasikan oleh \\(T(0, 7)\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C', 'D'],
+    points: [[-3,-5], [1,-5], [2,-2], [-2,-2]],
+    answer: [[-3,2], [1,2], [2,5], [-2,5]],
+    explain: 'Nilai \\(x\\) tetap dan nilai \\(y\\) ditambah \\(7\\):<br>• \\(A\'(-3, 2)\\), \\(B\'(1, 2)\\), \\(C\'(2, 5)\\), \\(D\'(-2, 5)\\).'
+  },
+  {
+    id: 6, cat: 'translasi',
+    title: 'Translasi Segitiga Siku-Siku',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(2, -1)\\), \\(B(5, -1)\\), dan \\(C(2, 3)\\) ditranslasikan oleh \\(T(-6, 2)\\). Tentukan koordinat bayangan \\(A\'B\'C\'\\)!',
+    labels: ['A', 'B', 'C'],
+    points: [[2,-1], [5,-1], [2,3]],
+    answer: [[-4,1], [-1,1], [-4,5]],
+    explain: 'Kurangi absis dengan \\(6\\) dan tambah ordinat dengan \\(2\\):<br>• \\(A\'(-4, 1)\\), \\(B\'(-1, 1)\\), \\(C\'(-4, 5)\\).'
+  },
+  {
+    id: 7, cat: 'translasi',
+    title: 'Translasi Trapesium PQRS',
+    desc: 'Trapesium \\(PQRS\\) memiliki titik sudut \\(P(-1, 2)\\), \\(Q(4, 2)\\), \\(R(3, 5)\\), dan \\(S(0, 5)\\). Tentukan bayangannya setelah ditranslasikan oleh \\(T(-3, -6)\\)!',
+    labels: ['P', 'Q', 'R', 'S'],
+    points: [[-1,2], [4,2], [3,5], [0,5]],
+    answer: [[-4,-4], [1,-4], [0,-1], [-3,-1]],
+    explain: 'Geser \\(3\\) satuan ke kiri dan \\(6\\) satuan ke bawah:<br>• \\(P\'(-4, -4)\\), \\(Q\'(1, -4)\\), \\(R\'(0, -1)\\), \\(S\'(-3, -1)\\).'
+  },
+  {
+    id: 8, cat: 'translasi',
+    title: 'Translasi Ganda (Komposisi Translasi)',
+    desc: 'Segitiga \\(KLM\\) dengan \\(K(-5, -4)\\), \\(L(-2, -4)\\), dan \\(M(-4, -1)\\) ditranslasikan oleh \\(T_1(3, 2)\\) lalu dilanjutkan \\(T_2(4, 3)\\). Tentukan koordinat bayangan akhirnya!',
+    labels: ['K', 'L', 'M'],
+    points: [[-5,-4], [-2,-4], [-4,-1]],
+    answer: [[2,1], [5,1], [3,4]],
+    explain: 'Translasi total: \\(T = T_1 + T_2 = (3+4, 2+3) = (7, 5)\\).<br>• \\(K\'(-5+7, -4+5) = K\'(2, 1)\\)<br>• \\(L\'(-2+7, -4+5) = L\'(5, 1)\\)<br>• \\(M\'(-4+7, -1+5) = M\'(3, 4)\\)'
+  },
+  {
+    id: 9, cat: 'translasi',
+    title: 'Translasi Belah Ketupat',
+    desc: 'Belah ketupat \\(ABCD\\) dengan titik \\(A(1, 3)\\), \\(B(3, 1)\\), \\(C(5, 3)\\), dan \\(D(3, 5)\\) digeser oleh \\(T(-5, -5)\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C', 'D'],
+    points: [[1,3], [3,1], [5,3], [3,5]],
+    answer: [[-4,-2], [-2,-4], [0,-2], [-2,0]],
+    explain: 'Setiap titik dikurangi \\((5, 5)\\):<br>• \\(A\'(-4, -2)\\), \\(B\'(-2, -4)\\), \\(C\'(0, -2)\\), \\(D\'(-2, 0)\\).'
+  },
+  {
+    id: 10, cat: 'translasi',
+    title: 'Translasi Menentukan Bayangan Segitiga',
+    desc: 'Segitiga \\(XYZ\\) berkoordinat \\(X(0, -3)\\), \\(Y(4, -5)\\), dan \\(Z(2, -1)\\) ditranslasikan oleh \\(T(-4, 6)\\). Tentukan koordinat bayangan \\(X\'Y\'Z\'\\)!',
+    labels: ['X', 'Y', 'Z'],
+    points: [[0,-3], [4,-5], [2,-1]],
+    answer: [[-4,3], [0,1], [-2,5]],
+    explain: 'Hitung \\((x-4, y+6)\\):<br>• \\(X\'(-4, 3)\\), \\(Y\'(0, 1)\\), \\(Z\'(-2, 5)\\).'
+  },
+
+  // ================= 11 - 20: REFLEKSI =================
+  {
+    id: 11, cat: 'refleksi',
+    title: 'Refleksi terhadap Sumbu-x',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(1, 2)\\), \\(B(5, 2)\\), dan \\(C(2, 5)\\) dicerminkan terhadap <strong>sumbu-x</strong>. Tentukan koordinat bayangan \\(A\'B\'C\'\\)!',
+    labels: ['A', 'B', 'C'],
+    points: [[1,2], [5,2], [2,5]],
+    answer: [[1,-2], [5,-2], [2,-5]],
+    mirror: { type: 'x' },
+    explain: 'Cermin sumbu-x: \\((x,y) \\to (x, -y)\\).<br>• \\(A\'(1, -2)\\), \\(B\'(5, -2)\\), \\(C\'(2, -5)\\).'
+  },
+  {
+    id: 12, cat: 'refleksi',
+    title: 'Refleksi terhadap Sumbu-y',
+    desc: 'Segitiga \\(PQR\\) dengan \\(P(-5, 1)\\), \\(Q(-1, 2)\\), dan \\(R(-3, 5)\\) dicerminkan terhadap <strong>sumbu-y</strong>. Tentukan koordinat bayangannya!',
+    labels: ['P', 'Q', 'R'],
+    points: [[-5,1], [-1,2], [-3,5]],
+    answer: [[5,1], [1,2], [3,5]],
+    mirror: { type: 'y' },
+    explain: 'Cermin sumbu-y: \\((x,y) \\to (-x, y)\\).<br>• \\(P\'(5, 1)\\), \\(Q\'(1, 2)\\), \\(R\'(3, 5)\\).'
+  },
+  {
+    id: 13, cat: 'refleksi',
+    title: 'Refleksi terhadap Garis y = x',
+    desc: 'Segitiga \\(DEF\\) dengan titik \\(D(1, 3)\\), \\(E(4, 2)\\), dan \\(F(2, 5)\\) dicerminkan terhadap garis \\(y = x\\). Tentukan koordinat bayangan \\(D\'E\'F\'\\)!',
+    labels: ['D', 'E', 'F'],
+    points: [[1,3], [4,2], [2,5]],
+    answer: [[3,1], [2,4], [5,2]],
+    mirror: { type: 'yx' },
+    explain: 'Cermin garis \\(y=x\\) menukar posisi \\(x\\) dan \\(y\\): \\((x,y) \\to (y, x)\\).<br>• \\(D\'(3, 1)\\), \\(E\'(2, 4)\\), \\(F\'(5, 2)\\).'
+  },
+  {
+    id: 14, cat: 'refleksi',
+    title: 'Refleksi terhadap Garis y = -x',
+    desc: 'Segitiga \\(KLM\\) dengan \\(K(1, 2)\\), \\(L(4, 1)\\), dan \\(M(3, 4)\\) dicerminkan terhadap garis \\(y = -x\\). Tentukan koordinat bayangannya!',
+    labels: ['K', 'L', 'M'],
+    points: [[1,2], [4,1], [3,4]],
+    answer: [[-2,-1], [-1,-4], [-4,-3]],
+    mirror: { type: 'y-x' },
+    explain: 'Cermin garis \\(y=-x\\): \\((x,y) \\to (-y, -x)\\).<br>• \\(K\'(-2, -1)\\), \\(L\'(-1, -4)\\), \\(M\'(-4, -3)\\).'
+  },
+  {
+    id: 15, cat: 'refleksi',
+    title: 'Refleksi terhadap Titik Asal O(0,0)',
+    desc: 'Persegi \\(ABCD\\) dengan \\(A(1, 1)\\), \\(B(4, 1)\\), \\(C(4, 4)\\), dan \\(D(1, 4)\\) dicerminkan terhadap <strong>titik asal O(0,0)</strong>. Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C', 'D'],
+    points: [[1,1], [4,1], [4,4], [1,4]],
+    answer: [[-1,-1], [-4,-1], [-4,-4], [-1,-4]],
+    mirror: { type: 'o' },
+    explain: 'Cermin titik asal \\(O(0,0)\\): \\((x,y) \\to (-x, -y)\\).<br>• \\(A\'(-1, -1)\\), \\(B\'(-4, -1)\\), \\(C\'(-4, -4)\\), \\(D\'(-1, -4)\\).'
+  },
+  {
+    id: 16, cat: 'refleksi',
+    title: 'Refleksi terhadap Garis Vertikal x = 1',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(-3, 1)\\), \\(B(-1, 1)\\), dan \\(C(-2, 4)\\) dicerminkan terhadap garis \\(x = 1\\). Tentukan koordinat bayangan \\(A\'B\'C\'\\)!',
+    labels: ['A', 'B', 'C'],
+    points: [[-3,1], [-1,1], [-2,4]],
+    answer: [[5,1], [3,1], [4,4]],
+    mirror: { type: 'xk', k: 1 },
+    explain: 'Cermin garis \\(x = k\\) dengan \\(k = 1\\): \\((x,y) \\to (2k - x, y) = (2 - x, y)\\).<br>• \\(A\'(2 - (-3), 1) = A\'(5, 1)\\)<br>• \\(B\'(2 - (-1), 1) = B\'(3, 1)\\)<br>• \\(C\'(2 - (-2), 4) = C\'(4, 4)\\)'
+  },
+  {
+    id: 17, cat: 'refleksi',
+    title: 'Refleksi terhadap Garis Vertikal x = -1',
+    desc: 'Segitiga \\(PQR\\) dengan \\(P(1, -3)\\), \\(Q(4, -3)\\), dan \\(R(2, 1)\\) dicerminkan terhadap garis \\(x = -1\\). Tentukan koordinat bayangannya!',
+    labels: ['P', 'Q', 'R'],
+    points: [[1,-3], [4,-3], [2,1]],
+    answer: [[-3,-3], [-6,-3], [-4,1]],
+    mirror: { type: 'xk', k: -1 },
+    explain: 'Cermin garis \\(x = -1\\) (\\(k = -1\\)): \\((x,y) \\to (2(-1) - x, y) = (-2 - x, y)\\).<br>• \\(P\'(-2 - 1, -3) = P\'(-3, -3)\\)<br>• \\(Q\'(-2 - 4, -3) = Q\'(-6, -3)\\)<br>• \\(R\'(-2 - 2, 1) = R\'(-4, 1)\\)'
+  },
+  {
+    id: 18, cat: 'refleksi',
+    title: 'Refleksi terhadap Garis Horizontal y = 1',
+    desc: 'Segitiga \\(KLM\\) dengan \\(K(-3, -3)\\), \\(L(2, -3)\\), dan \\(M(0, -1)\\) dicerminkan terhadap garis \\(y = 1\\). Tentukan koordinat bayangannya!',
+    labels: ['K', 'L', 'M'],
+    points: [[-3,-3], [2,-3], [0,-1]],
+    answer: [[-3,5], [2,5], [0,3]],
+    mirror: { type: 'yk', k: 1 },
+    explain: 'Cermin garis \\(y = k\\) dengan \\(k = 1\\): \\((x,y) \\to (x, 2k - y) = (x, 2 - y)\\).<br>• \\(K\'(-3, 2 - (-3)) = K\'(-3, 5)\\)<br>• \\(L\'(2, 2 - (-3)) = L\'(2, 5)\\)<br>• \\(M\'(0, 2 - (-1)) = M\'(0, 3)\\)'
+  },
+  {
+    id: 19, cat: 'refleksi',
+    title: 'Refleksi terhadap Garis Horizontal y = -1',
+    desc: 'Persegi panjang \\(ABCD\\) dengan \\(A(-2, 1)\\), \\(B(3, 1)\\), \\(C(3, 4)\\), dan \\(D(-2, 4)\\) dicerminkan terhadap garis \\(y = -1\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C', 'D'],
+    points: [[-2,1], [3,1], [3,4], [-2,4]],
+    answer: [[-2,-3], [3,-3], [3,-6], [-2,-6]],
+    mirror: { type: 'yk', k: -1 },
+    explain: 'Cermin garis \\(y = -1\\) (\\(k = -1\\)): \\((x,y) \\to (x, -2 - y)\\).<br>• \\(A\'(-2, -3)\\), \\(B\'(3, -3)\\), \\(C\'(3, -6)\\), \\(D\'(-2, -6)\\).'
+  },
+  {
+    id: 20, cat: 'refleksi',
+    title: 'Refleksi Segitiga terhadap Garis x = 0.5',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(-2, -2)\\), \\(B(0, -4)\\), dan \\(C(-1, 2)\\) dicerminkan terhadap garis \\(x = 0.5\\) (atau \\(\\frac{1}{2}\\)). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C'],
+    points: [[-2,-2], [0,-4], [-1,2]],
+    answer: [[3,-2], [1,-4], [2,2]],
+    mirror: { type: 'xk', k: 0.5 },
+    explain: 'Cermin garis \\(x = 0.5\\) (\\(k = 0.5\\)): \\(2k - x = 2(0.5) - x = 1 - x\\).<br>• \\(A\'(1 - (-2), -2) = A\'(3, -2)\\)<br>• \\(B\'(1 - 0, -4) = B\'(1, -4)\\)<br>• \\(C\'(1 - (-1), 2) = C\'(2, 2)\\)'
+  },
+
+  // ================= 21 - 30: ROTASI =================
+  {
+    id: 21, cat: 'rotasi',
+    title: 'Rotasi 90° Berlawanan Arah Jarum Jam',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(1, 1)\\), \\(B(5, 1)\\), dan \\(C(2, 4)\\) dirotasikan <strong>90° berlawanan arah jarum jam (CCW)</strong> dengan pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C'],
+    points: [[1,1], [5,1], [2,4]],
+    answer: [[-1,1], [-1,5], [-4,2]],
+    explain: 'Rotasi \\(90°\\) CCW pusat \\(O\\): \\((x,y) \\to (-y, x)\\).<br>• \\(A\'(-1, 1)\\), \\(B\'(-1, 5)\\), \\(C\'(-4, 2)\\).'
+  },
+  {
+    id: 22, cat: 'rotasi',
+    title: 'Rotasi 180° dengan Pusat O(0,0)',
+    desc: 'Segitiga \\(PQR\\) dengan \\(P(1, 2)\\), \\(Q(5, 1)\\), dan \\(R(3, 5)\\) dirotasikan sejauh <strong>180°</strong> dengan pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['P', 'Q', 'R'],
+    points: [[1,2], [5,1], [3,5]],
+    answer: [[-1,-2], [-5,-1], [-3,-5]],
+    explain: 'Rotasi \\(180°\\) pusat \\(O\\): \\((x,y) \\to (-x, -y)\\).<br>• \\(P\'(-1, -2)\\), \\(Q\'(-5, -1)\\), \\(R\'(-3, -5)\\).'
+  },
+  {
+    id: 23, cat: 'rotasi',
+    title: 'Rotasi 270° Berlawanan Arah Jarum Jam',
+    desc: 'Segitiga \\(DEF\\) dengan \\(D(1, 2)\\), \\(E(4, 2)\\), dan \\(F(1, 5)\\) dirotasikan <strong>270° berlawanan arah jarum jam</strong> dengan pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['D', 'E', 'F'],
+    points: [[1,2], [4,2], [1,5]],
+    answer: [[2,-1], [2,-4], [5,-1]],
+    explain: 'Rotasi \\(270°\\) CCW pusat \\(O\\): \\((x,y) \\to (y, -x)\\).<br>• \\(D\'(2, -1)\\), \\(E\'(2, -4)\\), \\(F\'(5, -1)\\).'
+  },
+  {
+    id: 24, cat: 'rotasi',
+    title: 'Rotasi 90° Searah Jarum Jam (-90°)',
+    desc: 'Segitiga \\(KLM\\) dengan \\(K(-4, 1)\\), \\(L(-1, 1)\\), dan \\(M(-2, 5)\\) dirotasikan <strong>90° searah jarum jam</strong> dengan pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['K', 'L', 'M'],
+    points: [[-4,1], [-1,1], [-2,5]],
+    answer: [[1,4], [1,1], [5,2]],
+    explain: 'Rotasi \\(90°\\) searah jarum jam sama dengan \\(270°\\) CCW: \\((x,y) \\to (y, -x)\\).<br>• \\(K\'(1, 4)\\), \\(L\'(1, 1)\\), \\(M\'(5, 2)\\).'
+  },
+  {
+    id: 25, cat: 'rotasi',
+    title: 'Rotasi Persegi Panjang 90° CCW',
+    desc: 'Persegi panjang \\(ABCD\\) dengan \\(A(1, -4)\\), \\(B(4, -4)\\), \\(C(4, -2)\\), dan \\(D(1, -2)\\) dirotasikan <strong>90° berlawanan arah jarum jam</strong> terhadap \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C', 'D'],
+    points: [[1,-4], [4,-4], [4,-2], [1,-2]],
+    answer: [[4,1], [4,4], [2,4], [2,1]],
+    explain: 'Gunakan aturan \\((x,y) \\to (-y, x)\\):<br>• \\(A\'(4, 1)\\), \\(B\'(4, 4)\\), \\(C\'(2, 4)\\), \\(D\'(2, 1)\\).'
+  },
+  {
+    id: 26, cat: 'rotasi',
+    title: 'Rotasi 180° pada Kuadran II & IV',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(-4, 2)\\), \\(B(-1, 3)\\), dan \\(C(-2, -1)\\) dirotasikan <strong>180°</strong> terhadap pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C'],
+    points: [[-4,2], [-1,3], [-2,-1]],
+    answer: [[4,-2], [1,-3], [2,1]],
+    explain: 'Rotasi \\(180°\\) membalik tanda kedua koordinat \\((x,y) \\to (-x, -y)\\):<br>• \\(A\'(4, -2)\\), \\(B\'(1, -3)\\), \\(C\'(2, 1)\\).'
+  },
+  {
+    id: 27, cat: 'rotasi',
+    title: 'Rotasi 270° Searah Jarum Jam',
+    desc: 'Segitiga \\(PQR\\) dengan \\(P(-3, -1)\\), \\(Q(-1, -4)\\), dan \\(R(-4, -3)\\) dirotasikan <strong>270° searah jarum jam</strong> dengan pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['P', 'Q', 'R'],
+    points: [[-3,-1], [-1,-4], [-4,-3]],
+    answer: [[1,-3], [4,-1], [3,-4]],
+    explain: 'Rotasi \\(270°\\) searah jarum jam sama dengan \\(90°\\) berlawanan arah jarum jam: \\((x,y) \\to (-y, x)\\).<br>• \\(P\'(1, -3)\\), \\(Q\'(4, -1)\\), \\(R\'(3, -4)\\).'
+  },
+  {
+    id: 28, cat: 'rotasi',
+    title: 'Rotasi 90° CCW pada Kuadran III',
+    desc: 'Segitiga \\(XYZ\\) dengan \\(X(-2, -1)\\), \\(Y(-5, -2)\\), dan \\(Z(-3, -5)\\) dirotasikan <strong>90° berlawanan arah jarum jam</strong> dengan pusat \\(O(0,0)\\). Tentukan bayangannya!',
+    labels: ['X', 'Y', 'Z'],
+    points: [[-2,-1], [-5,-2], [-3,-5]],
+    answer: [[1,-2], [2,-5], [5,-3]],
+    explain: 'Aturan \\((x,y) \\to (-y, x)\\):<br>• \\(X\'(1, -2)\\), \\(Y\'(2, -5)\\), \\(Z\'(5, -3)\\).'
+  },
+  {
+    id: 29, cat: 'rotasi',
+    title: 'Rotasi 180° Trapesium',
+    desc: 'Trapesium \\(KLMN\\) dengan \\(K(-5, -2)\\), \\(L(-1, -2)\\), \\(M(-2, -4)\\), dan \\(N(-4, -4)\\) dirotasikan <strong>180°</strong> dengan pusat \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['K', 'L', 'M', 'N'],
+    points: [[-5,-2], [-1,-2], [-2,-4], [-4,-4]],
+    answer: [[5,2], [1,2], [2,4], [4,4]],
+    explain: 'Semua koordinat negatif berubah menjadi positif melalui \\((x,y) \\to (-x, -y)\\):<br>• \\(K\'(5, 2)\\), \\(L\'(1, 2)\\), \\(M\'(2, 4)\\), \\(N\'(4, 4)\\).'
+  },
+  {
+    id: 30, cat: 'rotasi',
+    title: 'Rotasi 270° CCW Segitiga',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(2, -1)\\), \\(B(5, -3)\\), dan \\(C(1, -4)\\) dirotasikan <strong>270° berlawanan arah jarum jam</strong> terhadap \\(O(0,0)\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C'],
+    points: [[2,-1], [5,-3], [1,-4]],
+    answer: [[-1,-2], [-3,-5], [-4,-1]],
+    explain: 'Gunakan \\((x,y) \\to (y, -x)\\):<br>• \\(A\'(-1, -2)\\), \\(B\'(-3, -5)\\), \\(C\'(-4, -1)\\).'
+  },
+
+  // ================= 31 - 40: DILATASI =================
+  {
+    id: 31, cat: 'dilatasi',
+    title: 'Dilatasi Perbesaran k = 2',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(1, 1)\\), \\(B(3, 1)\\), dan \\(C(1, 2)\\) didilatasikan terhadap pusat \\(O(0,0)\\) dengan faktor skala \\(k = 2\\). Tentukan koordinat bayangan \\(A\'B\'C\'\\)!',
+    labels: ['A', 'B', 'C'],
+    points: [[1,1], [3,1], [1,2]],
+    answer: [[2,2], [6,2], [2,4]],
+    rays: true,
+    explain: 'Aturan dilatasi \\([O, k]\\): \\((x,y) \\to (kx, ky)\\). Dengan \\(k = 2\\):<br>• \\(A\'(2, 2)\\), \\(B\'(6, 2)\\), \\(C\'(2, 4)\\).'
+  },
+  {
+    id: 32, cat: 'dilatasi',
+    title: 'Dilatasi Perbesaran k = 3',
+    desc: 'Segitiga \\(PQR\\) dengan \\(P(-1, -1)\\), \\(Q(2, -1)\\), dan \\(R(0, 2)\\) didilatasikan dengan pusat \\(O(0,0)\\) dan faktor skala \\(k = 3\\). Tentukan koordinat bayangannya!',
+    labels: ['P', 'Q', 'R'],
+    points: [[-1,-1], [2,-1], [0,2]],
+    answer: [[-3,-3], [6,-3], [0,6]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(3\\):<br>• \\(P\'(-3, -3)\\), \\(Q\'(6, -3)\\), \\(R\'(0, 6)\\).'
+  },
+  {
+    id: 33, cat: 'dilatasi',
+    title: 'Dilatasi Perkecilan k = 0.5',
+    desc: 'Persegi panjang \\(KLMN\\) dengan \\(K(-4, 2)\\), \\(L(6, 2)\\), \\(M(6, 6)\\), dan \\(N(-4, 6)\\) didilatasikan terhadap \\(O(0,0)\\) dengan faktor skala \\(k = 0.5\\) (atau \\(\\frac{1}{2}\\)). Tentukan bayangannya!',
+    labels: ['K', 'L', 'M', 'N'],
+    points: [[-4,2], [6,2], [6,6], [-4,6]],
+    answer: [[-2,1], [3,1], [3,3], [-2,3]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(0.5\\):<br>• \\(K\'(-2, 1)\\), \\(L\'(3, 1)\\), \\(M\'(3, 3)\\), \\(N\'(-2, 3)\\).'
+  },
+  {
+    id: 34, cat: 'dilatasi',
+    title: 'Dilatasi Faktor Skala Negatif k = -2',
+    desc: 'Segitiga \\(DEF\\) dengan \\(D(1, 1)\\), \\(E(3, 1)\\), dan \\(F(2, 3)\\) didilatasikan dengan pusat \\(O(0,0)\\) dan faktor skala \\(k = -2\\). Tentukan koordinat bayangannya!',
+    labels: ['D', 'E', 'F'],
+    points: [[1,1], [3,1], [2,3]],
+    answer: [[-2,-2], [-6,-2], [-4,-6]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(-2\\) (bayangan pindah ke sisi berlawanan pusat \\(O\\)):<br>• \\(D\'(-2, -2)\\), \\(E\'(-6, -2)\\), \\(F\'(-4, -6)\\).'
+  },
+  {
+    id: 35, cat: 'dilatasi',
+    title: 'Dilatasi Perkecilan Negatif k = -0.5',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(-6, 4)\\), \\(B(-2, 4)\\), dan \\(C(-4, -2)\\) didilatasikan terhadap pusat \\(O(0,0)\\) dengan faktor skala \\(k = -0.5\\). Tentukan bayangannya!',
+    labels: ['A', 'B', 'C'],
+    points: [[-6,4], [-2,4], [-4,-2]],
+    answer: [[3,-2], [1,-2], [2,1]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(-0.5\\):<br>• \\(A\'(3, -2)\\), \\(B\'(1, -2)\\), \\(C\'(2, 1)\\).'
+  },
+  {
+    id: 36, cat: 'dilatasi',
+    title: 'Dilatasi Faktor Skala Pecahan k = 1.5',
+    desc: 'Segitiga \\(XYZ\\) dengan \\(X(2, -2)\\), \\(Y(4, -2)\\), dan \\(Z(2, 4)\\) didilatasikan dengan pusat \\(O(0,0)\\) dan faktor skala \\(k = 1.5\\) (atau \\(\\frac{3}{2}\\)). Tentukan bayangannya!',
+    labels: ['X', 'Y', 'Z'],
+    points: [[2,-2], [4,-2], [2,4]],
+    answer: [[3,-3], [6,-3], [3,6]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(1.5\\):<br>• \\(X\'(3, -3)\\), \\(Y\'(6, -3)\\), \\(Z\'(3, 6)\\).'
+  },
+  {
+    id: 37, cat: 'dilatasi',
+    title: 'Dilatasi Faktor Skala k = -1',
+    desc: 'Belah ketupat \\(ABCD\\) dengan \\(A(-4, 2)\\), \\(B(-2, 0)\\), \\(C(0, 2)\\), dan \\(D(-2, 4)\\) didilatasikan dengan pusat \\(O(0,0)\\) dan faktor skala \\(k = -1\\). Tentukan bayangannya!',
+    labels: ['A', 'B', 'C', 'D'],
+    points: [[-4,2], [-2,0], [0,2], [-2,4]],
+    answer: [[4,-2], [2,0], [0,-2], [2,-4]],
+    rays: true,
+    explain: 'Dilatasi dengan \\(k = -1\\) mengalikan semua koordinat dengan \\(-1\\) (hasilnya sama dengan rotasi \\(180°\\)):<br>• \\(A\'(4, -2)\\), \\(B\'(2, 0)\\), \\(C\'(0, -2)\\), \\(D\'(2, -4)\\).'
+  },
+  {
+    id: 38, cat: 'dilatasi',
+    title: 'Dilatasi Faktor Skala k = 2.5',
+    desc: 'Segitiga \\(PQR\\) dengan \\(P(-2, -2)\\), \\(Q(2, -2)\\), dan \\(R(0, 2)\\) didilatasikan terhadap pusat \\(O(0,0)\\) dengan faktor skala \\(k = 2.5\\). Tentukan koordinat bayangannya!',
+    labels: ['P', 'Q', 'R'],
+    points: [[-2,-2], [2,-2], [0,2]],
+    answer: [[-5,-5], [5,-5], [0,5]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(2.5\\):<br>• \\(P\'(-5, -5)\\), \\(Q\'(5, -5)\\), \\(R\'(0, 5)\\).'
+  },
+  {
+    id: 39, cat: 'dilatasi',
+    title: 'Dilatasi Perkecilan k = 0.25',
+    desc: 'Segitiga \\(KLM\\) dengan \\(K(-4, -4)\\), \\(L(4, -4)\\), dan \\(M(0, 4)\\) didilatasikan dengan pusat \\(O(0,0)\\) dan faktor skala \\(k = 0.25\\) (atau \\(\\frac{1}{4}\\)). Tentukan bayangannya!',
+    labels: ['K', 'L', 'M'],
+    points: [[-4,-4], [4,-4], [0,4]],
+    answer: [[-1,-1], [1,-1], [0,1]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(0.25\\):<br>• \\(K\'(-1, -1)\\), \\(L\'(1, -1)\\), \\(M\'(0, 1)\\).'
+  },
+  {
+    id: 40, cat: 'dilatasi',
+    title: 'Dilatasi Faktor Skala Negatif k = -3',
+    desc: 'Segitiga \\(ABC\\) dengan \\(A(1, -1)\\), \\(B(2, -1)\\), dan \\(C(1, 2)\\) didilatasikan terhadap pusat \\(O(0,0)\\) dengan faktor skala \\(k = -3\\). Tentukan koordinat bayangannya!',
+    labels: ['A', 'B', 'C'],
+    points: [[1,-1], [2,-1], [1,2]],
+    answer: [[-3,3], [-6,3], [-3,-6]],
+    rays: true,
+    explain: 'Kalikan setiap koordinat dengan \\(-3\\):<br>• \\(A\'(-3, 3)\\), \\(B\'(-6, 3)\\), \\(C\'(-3, -6)\\).'
+  }
+];
+
+/* ============ STATE & LOCAL STORAGE ============ */
+let appState = {
+  currentIdx: 0,
+  // records[qId] = { status: 'unanswered' | 'correct' | 'surrendered', inputs: [['',''],...], attempts: 0, rowResults: [] }
+  records: {}
+};
+
+let confirmSurrenderOpen = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        appState.currentIdx = Math.min(Math.max(0, parsed.currentIdx || 0), QUESTIONS.length - 1);
+        appState.records = parsed.records || {};
+      }
+    }
+  } catch (e) {
+    console.warn('Gagal memuat penyimpanan lokal:', e);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.warn('Gagal menyimpan progres:', e);
+  }
+}
+
+function getRecord(q) {
+  if (!appState.records[q.id]) {
+    appState.records[q.id] = {
+      status: 'unanswered',
+      inputs: q.points.map(() => ['', '']),
+      attempts: 0,
+      rowResults: q.points.map(() => null)
+    };
+  }
+  return appState.records[q.id];
+}
+
+/* ============ PARSING ANGKA ESAI ============ */
+function parseCoordNumber(str) {
+  if (str === null || str === undefined) return NaN;
+  let cleaned = String(str).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!cleaned) return NaN;
+  // Dukung pecahan sederhana misal "1/2" atau "-3/2"
+  if (/^[+-]?\d+\/[+-]?\d+$/.test(cleaned)) {
+    const parts = cleaned.split('/');
+    const den = Number(parts[1]);
+    if (den === 0) return NaN;
+    return Number(parts[0]) / den;
+  }
+  return Number(cleaned);
+}
+
+function isClose(a, b) {
+  return Math.abs(a - b) < 1e-6;
+}
+
+/* ============ SVG & MASCOT ============ */
+function mascotSVG(size = 42) {
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}">
+    <polygon points="60,10 100,70 60,58" fill="#E39A2D"/>
+    <polygon points="60,10 20,70 60,58" fill="#F0BD6C"/>
+    <polygon points="60,58 100,70 66,110 34,110 20,70" fill="#D98429"/>
+    <polygon points="60,58 34,110 20,70" fill="#C97317"/>
+    <polygon points="60,58 66,110 100,70" fill="#F2A93B"/>
+    <polygon points="46,46 54,58 40,58" fill="#211C15" opacity="0.75"/>
+  </svg>`;
+}
+
+function renderCartesianPlane(q, showImage) {
+  const range = 6;
+  const size = 280;
+  const pad = 22;
+  const scale = (size - 2 * pad) / (2 * range);
+  const cx = size / 2;
+  const cy = size / 2;
+  const X = x => cx + x * scale;
+  const Y = y => cy - y * scale;
+  const accent = CAT_META[q.cat].color;
+
+  let grid = '';
+  for (let i = -range; i <= range; i++) {
+    grid += `<line x1="${X(i)}" y1="${Y(-range)}" x2="${X(i)}" y2="${Y(range)}" stroke="rgba(30,41,59,0.09)" stroke-width="1"/>`;
+    grid += `<line x1="${X(-range)}" y1="${Y(i)}" x2="${X(range)}" y2="${Y(i)}" stroke="rgba(30,41,59,0.09)" stroke-width="1"/>`;
+    if (i !== 0 && i % 2 === 0) {
+      grid += `<text x="${X(i)}" y="${Y(0) + 12}" font-size="8.5" font-family="IBM Plex Mono, monospace" fill="#8A8272" text-anchor="middle">${i}</text>`;
+      grid += `<text x="${X(0) - 6}" y="${Y(i) + 3}" font-size="8.5" font-family="IBM Plex Mono, monospace" fill="#8A8272" text-anchor="end">${i}</text>`;
+    }
+  }
+
+  const axes = `
+    <line x1="${X(-range)}" y1="${Y(0)}" x2="${X(range)}" y2="${Y(0)}" stroke="#211C15" stroke-width="1.6"/>
+    <line x1="${X(0)}" y1="${Y(-range)}" x2="${X(0)}" y2="${Y(range)}" stroke="#211C15" stroke-width="1.6"/>
+    <text x="${X(range) - 2}" y="${Y(0) - 5}" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="#211C15" text-anchor="end">x</text>
+    <text x="${X(0) + 6}" y="${Y(range) + 9}" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace" fill="#211C15">y</text>
+  `;
+
+  // Mirror line for refleksi
+  let mirrorHtml = '';
+  if (q.mirror) {
+    const m = q.mirror;
+    if (m.type === 'x') mirrorHtml = `<line x1="${X(-range)}" y1="${Y(0)}" x2="${X(range)}" y2="${Y(0)}" stroke="#7A6AE0" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    if (m.type === 'y') mirrorHtml = `<line x1="${X(0)}" y1="${Y(-range)}" x2="${X(0)}" y2="${Y(range)}" stroke="#7A6AE0" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    if (m.type === 'yx') mirrorHtml = `<line x1="${X(-range)}" y1="${Y(-range)}" x2="${X(range)}" y2="${Y(range)}" stroke="#7A6AE0" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    if (m.type === 'y-x') mirrorHtml = `<line x1="${X(-range)}" y1="${Y(range)}" x2="${X(range)}" y2="${Y(-range)}" stroke="#7A6AE0" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    if (m.type === 'o') mirrorHtml = `<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="#7A6AE0"/>`;
+    if (m.type === 'xk') mirrorHtml = `<line x1="${X(m.k)}" y1="${Y(-range)}" x2="${X(m.k)}" y2="${Y(range)}" stroke="#7A6AE0" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    if (m.type === 'yk') mirrorHtml = `<line x1="${X(-range)}" y1="${Y(m.k)}" x2="${X(range)}" y2="${Y(m.k)}" stroke="#7A6AE0" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+  }
+
+  // Dilatasi rays when image shown
+  let raysHtml = '';
+  if (q.rays && showImage) {
+    q.points.forEach((p, idx) => {
+      const target = q.answer[idx];
+      const maxPt = (Math.hypot(target[0], target[1]) > Math.hypot(p[0], p[1])) ? target : p;
+      raysHtml += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(maxPt[0])}" y2="${Y(maxPt[1])}" stroke="#2CA592" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    });
+  }
+
+  // Original polygon
+  const origPolyStr = q.points.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
+  let origDots = '';
+  q.points.forEach((p, i) => {
+    const lx = p[0] >= 0 ? X(p[0]) + 5 : X(p[0]) - 11;
+    const ly = p[1] >= 0 ? Y(p[1]) - 5 : Y(p[1]) + 11;
+    origDots += `
+      <circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6" fill="#211C15"/>
+      <text x="${lx}" y="${ly}" font-size="10" font-weight="700" font-family="IBM Plex Mono, monospace" fill="#211C15">${q.labels[i]}</text>
+    `;
+  });
+
+  // Image polygon (ONLY rendered when answered correctly or surrendered!)
+  let imgHtml = '';
+  if (showImage) {
+    const imgPolyStr = q.answer.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
+    let imgDots = '';
+    q.answer.forEach((p, i) => {
+      const lx = p[0] >= 0 ? X(p[0]) + 5 : X(p[0]) - 14;
+      const ly = p[1] >= 0 ? Y(p[1]) - 5 : Y(p[1]) + 11;
+      imgDots += `
+        <circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.8" fill="${accent}"/>
+        <text x="${lx}" y="${ly}" font-size="10" font-weight="700" font-family="IBM Plex Mono, monospace" fill="${accent}">${q.labels[i]}'</text>
+      `;
+    });
+    imgHtml = `
+      <polygon points="${imgPolyStr}" fill="${accent}33" stroke="${accent}" stroke-width="2.5"/>
+      ${imgDots}
+    `;
+  }
+
+  return `
+    <svg class="plane-svg" viewBox="0 0 ${size} ${size}">
+      ${grid}
+      ${axes}
+      ${raysHtml}
+      ${mirrorHtml}
+      <polygon points="${origPolyStr}" fill="rgba(33,28,21,0.12)" stroke="#211C15" stroke-width="2.3"/>
+      ${origDots}
+      ${imgHtml}
+    </svg>
+  `;
+}
+
+/* ============ RENDER ENGINE ============ */
+function renderApp() {
+  const q = QUESTIONS[appState.currentIdx];
+  const rec = getRecord(q);
+  const meta = CAT_META[q.cat];
+  const isFinished = rec.status === 'correct' || rec.status === 'surrendered';
+
+  // Update Topbar & Progress
+  document.getElementById('mascot-mini').innerHTML = mascotSVG(42);
+  let correctCount = 0, wrongCount = 0;
+  QUESTIONS.forEach(item => {
+    const r = appState.records[item.id];
+    if (r) {
+      if (r.status === 'correct') correctCount++;
+      if (r.status === 'surrendered') wrongCount++;
+    }
+  });
+  const doneCount = correctCount + wrongCount;
+  document.getElementById('score-pill').textContent = `✅ ${correctCount}/40 · ❌ ${wrongCount}`;
+  document.getElementById('progress-fill').style.width = `${(doneCount / QUESTIONS.length) * 100}%`;
+
+  // Category Tabs
+  const cats = ['translasi', 'refleksi', 'rotasi', 'dilatasi'];
+  document.getElementById('cat-bar').innerHTML = cats.map((c, idx) => {
+    const cm = CAT_META[c];
+    const startIdx = idx * 10;
+    const isActive = q.cat === c;
+    let catDone = 0;
+    for (let i = startIdx; i < startIdx + 10; i++) {
+      const r = appState.records[QUESTIONS[i].id];
+      if (r && (r.status === 'correct' || r.status === 'surrendered')) catDone++;
+    }
+    return `<button class="cat-tab ${isActive ? 'active' : ''}" onclick="goTo(${startIdx})">
+      <span class="cat-dot" style="background:${cm.color}"></span>
+      ${cm.name} (${catDone}/10)
+    </button>`;
+  }).join('');
+
+  // Status Badge
+  let badgeHtml = `<span class="status-badge status-unanswered">Belum Selesai ${rec.attempts > 0 ? `(Percobaan: ${rec.attempts}×)` : ''}</span>`;
+  if (rec.status === 'correct') {
+    badgeHtml = `<span class="status-badge status-correct">✅ Terjawab Benar</span>`;
+  } else if (rec.status === 'surrendered') {
+    badgeHtml = `<span class="status-badge status-wrong">❌ Menyerah (Salah)</span>`;
+  }
+
+  // Input Rows
+  const inputRowsHtml = q.points.map((pt, i) => {
+    const valX = rec.inputs[i] ? rec.inputs[i][0] : '';
+    const valY = rec.inputs[i] ? rec.inputs[i][1] : '';
+    let rowCls = 'coord-row';
+    if (rec.status === 'correct') rowCls += ' row-ok';
+    else if (rec.status === 'surrendered') rowCls += ' row-err';
+    else if (rec.rowResults && rec.rowResults[i] === true) rowCls += ' row-ok';
+    else if (rec.rowResults && rec.rowResults[i] === false) rowCls += ' row-err';
+
+    return `
+      <div class="${rowCls}">
+        <span class="pt-origin">${q.labels[i]}(${pt[0]}, ${pt[1]})</span>
+        <span class="pt-arrow">→</span>
+        <span class="pt-target">
+          ${q.labels[i]}'(
+          <input type="text" inputmode="decimal" class="coord-input" id="in-x-${i}" value="${escapeHtml(valX)}" placeholder="x'" ${isFinished ? 'disabled' : ''} oninput="handleInput(${i}, 0, this.value)" onkeydown="handleKey(event)">
+          ,
+          <input type="text" inputmode="decimal" class="coord-input" id="in-y-${i}" value="${escapeHtml(valY)}" placeholder="y'" ${isFinished ? 'disabled' : ''} oninput="handleInput(${i}, 1, this.value)" onkeydown="handleKey(event)">
+          )
+        </span>
+      </div>
+    `;
+  }).join('');
+
+  // Feedback / Explanation Section
+  let feedbackHtml = '';
+  if (rec.status === 'unanswered' && rec.attempts > 0) {
+    const okCount = (rec.rowResults || []).filter(v => v === true).length;
+    feedbackHtml = `
+      <div class="feedback-banner fb-try">
+        <strong>⚠️ Belum tepat!</strong> (${okCount} dari ${q.points.length} titik sudah benar).<br>
+        Cek kembali kotak yang berwarna merah, perbaiki nilainya, lalu klik <strong>Periksa Jawaban</strong> lagi. Kunci jawaban tetap terkunci sampai kamu berhasil atau menekan tombol Menyerah.
+      </div>
+    `;
+  } else if (rec.status === 'correct') {
+    feedbackHtml = `
+      <div class="feedback-banner fb-correct">
+        <strong>🎉 Luar biasa! Semua koordinat bayangan tepat!</strong><br>
+        Bangun bayangan <strong>${q.labels.map(l => l + "'").join('')}</strong> kini sudah terbentuk di bidang Kartesius.
+        <div class="explain-detail"><strong>Pembahasan:</strong><br>${q.explain}</div>
+      </div>
+    `;
+  } else if (rec.status === 'surrendered') {
+    const ansList = q.answer.map((a, i) => `${q.labels[i]}'(${a[0]}, ${a[1]})`).join(', ');
+    feedbackHtml = `
+      <div class="feedback-banner fb-surrender">
+        <strong>🏳️ Kamu memilih menyerah pada soal ini (dicatat Salah).</strong><br>
+        Jawaban yang benar adalah: <strong>${ansList}</strong>.
+        <div class="explain-detail"><strong>Pembahasan:</strong><br>${q.explain}</div>
+      </div>
+    `;
+  }
+
+  // Action Buttons
+  let actionsHtml = '';
+  if (!isFinished) {
+    actionsHtml = `
+      <div class="action-row">
+        <button class="btn-check" onclick="checkAnswer()">✓ Periksa Jawaban</button>
+        <button class="btn-reset-q" onclick="resetCurrentQuestion()" title="Kosongkan isian dan mulai ulang soal ini">↺ Reset Soal</button>
+        <button class="btn-surrender" onclick="toggleSurrenderConfirm(true)">🏳️ Menyerah</button>
+      </div>
+      ${confirmSurrenderOpen ? `
+        <div class="confirm-surrender-box">
+          <span>Yakin menyerah? Soal ini akan dianggap <strong>Salah</strong> dan tidak bisa diubah lagi.</span>
+          <div class="confirm-btns">
+            <button class="btn-yes-surrender" onclick="confirmSurrender()">Ya, Buka Jawaban</button>
+            <button class="btn-no-surrender" onclick="toggleSurrenderConfirm(false)">Batal</button>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // Render Stage
+  const stage = document.getElementById('stage');
+  stage.innerHTML = `
+    <div class="header-meta">
+      <span class="eyebrow" style="background:${meta.bg}; color:${meta.ink};">
+        ${meta.name} · Soal ${q.id} dari 40
+      </span>
+      ${badgeHtml}
+    </div>
+    <h1 class="q-title">${q.title}</h1>
+    <p class="q-desc">${q.desc}</p>
+
+    <div class="quiz-workspace">
+      <div class="plane-card">
+        ${renderCartesianPlane(q, isFinished)}
+        <div class="legend-row">
+          <div class="legend-item"><span class="legend-box" style="background:#211C15;"></span> Objek Asal</div>
+          <div class="legend-item"><span class="legend-box" style="background:${meta.color};"></span> ${isFinished ? 'Bayangan Terbentuk' : 'Bayangan (Tersembunyi)'}</div>
+        </div>
+      </div>
+
+      <div class="essay-card">
+        <div class="essay-hint">
+          <span>✍️ Isi koordinat setiap titik bayangan (boleh bilangan bulat, desimal, atau pecahan):</span>
+        </div>
+        <div class="coord-inputs">
+          ${inputRowsHtml}
+        </div>
+        ${actionsHtml}
+        ${feedbackHtml}
+      </div>
+    </div>
+  `;
+
+  // Render Math with KaTeX
+  if (window.renderMathInElement) {
+    renderMathInElement(stage, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ]
+    });
+  }
+
+  // Update Bottom Navbar
+  document.getElementById('page-count').textContent = `Soal ${appState.currentIdx + 1} / ${QUESTIONS.length}`;
+  document.getElementById('prev-btn').disabled = appState.currentIdx === 0;
+  document.getElementById('next-btn').disabled = appState.currentIdx === QUESTIONS.length - 1;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ============ INTERACTIONS ============ */
+function handleInput(ptIdx, coordIdx, val) {
+  const q = QUESTIONS[appState.currentIdx];
+  const rec = getRecord(q);
+  if (rec.status !== 'unanswered') return;
+  rec.inputs[ptIdx][coordIdx] = val;
+  // Reset highlight warna baris saat user mulai mengedit ulang
+  if (rec.rowResults && rec.rowResults[ptIdx] === false) {
+    rec.rowResults[ptIdx] = null;
+    const rowEl = document.querySelectorAll('.coord-row')[ptIdx];
+    if (rowEl) rowEl.classList.remove('row-err');
+  }
+  saveState();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    checkAnswer();
+  }
+}
+
+function checkAnswer() {
+  const q = QUESTIONS[appState.currentIdx];
+  const rec = getRecord(q);
+  if (rec.status !== 'unanswered') return;
+
+  let allFilled = true;
+  let allCorrect = true;
+  const rowResults = [];
+
+  for (let i = 0; i < q.points.length; i++) {
+    const rawX = rec.inputs[i][0];
+    const rawY = rec.inputs[i][1];
+    const numX = parseCoordNumber(rawX);
+    const numY = parseCoordNumber(rawY);
+
+    if (Number.isNaN(numX) || Number.isNaN(numY)) {
+      allFilled = false;
+      allCorrect = false;
+      rowResults.push(false);
+    } else {
+      const okX = isClose(numX, q.answer[i][0]);
+      const okY = isClose(numY, q.answer[i][1]);
+      if (okX && okY) {
+        rowResults.push(true);
+      } else {
+        allCorrect = false;
+        rowResults.push(false);
+      }
+    }
+  }
+
+  rec.attempts += 1;
+  rec.rowResults = rowResults;
+  confirmSurrenderOpen = false;
+
+  if (allFilled && allCorrect) {
+    rec.status = 'correct';
+  }
+
+  saveState();
+  renderApp();
+}
+
+function toggleSurrenderConfirm(show) {
+  confirmSurrenderOpen = show;
+  renderApp();
+}
+
+function resetCurrentQuestion() {
+  const q = QUESTIONS[appState.currentIdx];
+  appState.records[q.id] = {
+    status: 'unanswered',
+    inputs: q.points.map(() => ['', '']),
+    attempts: 0,
+    rowResults: q.points.map(() => null)
+  };
+  confirmSurrenderOpen = false;
+  saveState();
+  renderApp();
+}
+
+function confirmSurrender() {
+  const q = QUESTIONS[appState.currentIdx];
+  const rec = getRecord(q);
+  rec.status = 'surrendered';
+  // Isi kotak dengan kunci jawaban agar siswa bisa melihat perbandingannya
+  rec.inputs = q.answer.map(a => [String(a[0]), String(a[1])]);
+  confirmSurrenderOpen = false;
+  saveState();
+  renderApp();
+}
+
+function nextQ() {
+  if (appState.currentIdx < QUESTIONS.length - 1) {
+    appState.currentIdx++;
+    confirmSurrenderOpen = false;
+    saveState();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function prevQ() {
+  if (appState.currentIdx > 0) {
+    appState.currentIdx--;
+    confirmSurrenderOpen = false;
+    saveState();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function goTo(idx) {
+  appState.currentIdx = idx;
+  confirmSurrenderOpen = false;
+  saveState();
+  renderApp();
+  toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============ DRAWER & MODALS ============ */
+function toggleDrawer(open) {
+  const overlay = document.getElementById('nav-overlay');
+  if (open) {
+    buildDrawer();
+    overlay.classList.add('open');
+  } else {
+    overlay.classList.remove('open');
+  }
+}
+
+function buildDrawer() {
+  const cats = ['translasi', 'refleksi', 'rotasi', 'dilatasi'];
+  const container = document.getElementById('drawer-content');
+  container.innerHTML = cats.map((c, cIdx) => {
+    const cm = CAT_META[c];
+    const start = cIdx * 10;
+    let boxes = '';
+    for (let i = start; i < start + 10; i++) {
+      const q = QUESTIONS[i];
+      const rec = appState.records[q.id];
+      let cls = 'num-box';
+      if (i === appState.currentIdx) cls += ' current';
+      if (rec) {
+        if (rec.status === 'correct') cls += ' done-ok';
+        else if (rec.status === 'surrendered') cls += ' done-no';
+      }
+      boxes += `<button class="${cls}" onclick="goTo(${i})">${q.id}</button>`;
+    }
+    return `
+      <div class="nav-cat-group">
+        <div class="nav-cat-title">
+          <span>● ${cm.name}</span>
+          <span>Soal ${start + 1}–${start + 10}</span>
+        </div>
+        <div class="num-grid">${boxes}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openRecap() {
+  const cats = ['translasi', 'refleksi', 'rotasi', 'dilatasi'];
+  let totalOk = 0, totalNo = 0;
+  const itemsHtml = cats.map((c, idx) => {
+    const cm = CAT_META[c];
+    let ok = 0, no = 0;
+    for (let i = idx * 10; i < (idx + 1) * 10; i++) {
+      const r = appState.records[QUESTIONS[i].id];
+      if (r) {
+        if (r.status === 'correct') ok++;
+        if (r.status === 'surrendered') no++;
+      }
+    }
+    totalOk += ok;
+    totalNo += no;
+    return `
+      <div class="recap-item" style="border-top:4px solid ${cm.color};">
+        <div style="font-weight:700; font-size:14px;">${cm.name}</div>
+        <div style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; margin-top:4px;">
+          ✅ ${ok}/10 &nbsp; ❌ ${no}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const scorePct = Math.round((totalOk / 40) * 100);
+  document.getElementById('modal-body').innerHTML = `
+    <h3>📊 Rekap Hasil Belajar</h3>
+    <p style="margin:0; font-size:14px; color:var(--ink-soft);">Progres tersimpan otomatis di browser ini.</p>
+    <div style="background:var(--navy-1); color:var(--cream); padding:16px; border-radius:14px; margin-top:14px; text-align:center;">
+      <div style="font-size:12px; opacity:0.75; font-family:'IBM Plex Mono', monospace;">SKOR SAAT INI</div>
+      <div style="font-size:30px; font-weight:800; font-family:'Space Grotesk', sans-serif;">${scorePct} <span style="font-size:15px; font-weight:500;">(${totalOk}/40 Benar)</span></div>
+    </div>
+    <div class="recap-grid">${itemsHtml}</div>
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+      <button class="btn-check" onclick="closeModal()">Tutup</button>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function askResetAll() {
+  toggleDrawer(false);
+  document.getElementById('modal-body').innerHTML = `
+    <h3>⚠️ Reset Semua Jawaban?</h3>
+    <p style="font-size:14.5px; color:var(--ink-soft); line-height:1.6;">
+      Seluruh jawaban, skor, dan status dari 40 soal akan dihapus dan kembali ke awal. Tindakan ini tidak dapat dibatalkan.
+    </p>
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+      <button class="btn-no-surrender" style="padding:10px 16px;" onclick="closeModal()">Batal</button>
+      <button class="btn-yes-surrender" style="padding:10px 16px;" onclick="doResetAll()">Ya, Hapus Semua</button>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function doResetAll() {
+  localStorage.removeItem(STORAGE_KEY);
+  appState = { currentIdx: 0, records: {} };
+  confirmSurrenderOpen = false;
+  closeModal();
+  renderApp();
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  renderApp();
+});
+</script>
+</body>
+</html>
